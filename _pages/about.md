@@ -31,6 +31,8 @@ Research
 
 Projects
 ------
+<p><strong><a href="/touch-what-matters/">Touch What Matters</a></strong> — Can a robot identify an object hidden between layers of foam using touch alone?</p>
+
 <div>
   <table>
   {% for post in site.projects reversed %}
