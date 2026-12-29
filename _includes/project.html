@@ -2,7 +2,7 @@
   <img src='{{ post.image }}' width="250">
 </td>
 <td>
-  <b>{{ post.title }}</b><br>
+  <b>{% if post.featured and post.demo %}<a href="{{ post.demo }}">{{ post.title }}</a>{% else %}{{ post.title }}{% endif %}</b><br>
   {{ post.description }}<br>
   {% if post.demo %}<a href="{{ post.demo }}">[Demo]</a>{% endif %}
   {% if post.code %}<a href="{{ post.code }}">[Code]</a>{% endif %}

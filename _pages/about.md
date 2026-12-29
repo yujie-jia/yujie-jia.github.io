@@ -31,11 +31,12 @@ Research
 
 Projects
 ------
-<p><strong><a href="/touch-what-matters/">Touch What Matters</a></strong> — Can a robot identify an object hidden between layers of foam using touch alone?</p>
-
 <div>
   <table>
-  {% for post in site.projects reversed %}
+  {% assign featured = site.projects | where: "featured", true %}
+  {% assign remaining = site.projects | where_exp: "item", "item.featured != true" | reverse %}
+  {% assign projects = featured | concat: remaining %}
+  {% for post in projects %}
     {% unless post.hidden %}
     <tr>{% include project.html %}</tr>
     {% endunless %}
